@@ -326,7 +326,7 @@ export default {
       await runSniperCycle(env);
       const now = new Date();
       if (now.getUTCHours() === 0 && now.getUTCMinutes() === 0) {
-        await env.DB.prepare("DELETE FROM live_snipes WHERE created_at < datetime('now', '-30 days')").run();
+        await env.DB.prepare("DELETE FROM live_snipes WHERE created_at < datetime('now', '-1 day')").run();
       }
     })());
   },
