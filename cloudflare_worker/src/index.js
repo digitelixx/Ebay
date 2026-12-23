@@ -19,8 +19,8 @@ const EXCLUDE_WORDS = [
 ];
 
 const IG_TARGET_BRANDS = [
-  "omega", "zodiac", "bulova", "wittnauer", "longines", "hamilton",
-  "universal geneve", "girard-perregaux", "tissot", "mido", "enicar",
+  "omega", "zodiac", "longines", "hamilton",
+  "universal geneve", "girard-perregaux",
   "rolex", "tudor", "cartier", "patek", "zenith"
 ];
 
@@ -152,9 +152,11 @@ async function postToInstagram(env, title, condition, imageUrl, shortDesc, extra
   const titleLower = title.toLowerCase();
   const combinedLower = `${titleLower} ${(shortDesc || "").toLowerCase()}`;
 
-  // Skip lots/bundles and women's/ladies watches — only Men's/Unisex single vintage watches
+  // Skip lots/bundles, women's/ladies watches, and parts/broken/repair listings
   if (/\b(lot|lots|bundle|bulk|wholesale|junk drawer)\b/.test(combinedLower)) return;
   if (/\b(women|womens|women's|ladies|lady|ladys|female|girl|girls)\b/.test(combinedLower)) return;
+  if (/\b(for parts|parts|part|repair|broken|not working|untested|project|spares|needs battery|needs service|movement|dial|case|bezel|bracelet|strap|band|buckle|clasp|crown)\b/.test(combinedLower)) return;
+  if ((condition || "").toLowerCase().includes("parts")) return;
   if (!IG_TARGET_BRANDS.some(b => titleLower.includes(b))) return;
 
   // Enforce 60-minute cooldown & max 12 posts/day in D1 so Meta never blocks the account
