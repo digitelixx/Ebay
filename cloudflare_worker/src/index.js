@@ -4,8 +4,7 @@ const GLOBAL_MAX_PRICE_USD = 700.0;
 
 const TARGETS = [
   { query: "(Omega Speedmaster, Omega Seamaster, Omega Constellation, Omega De Ville, Omega Geneve, Omega Dynamic, Omega Railmaster)", market: "EBAY_US", isLot: false },
-  { query: "(Longines, Universal Geneve, Hamilton, Bulova, Tissot, Wittnauer, Zodiac)", market: "EBAY_US", isLot: false },
-  { query: "(Seiko, Grand Seiko, King Seiko, Enicar, Mido, Favre-Leuba, Elgin, Girard-Perregaux)", market: "EBAY_US", isLot: false },
+  { query: "(Longines, Universal Geneve, Zodiac, Girard-Perregaux, Favre-Leuba, Grand Seiko, King Seiko)", market: "EBAY_US", isLot: false },
   { query: "(vintage automatic watch, vintage mechanical watch, vintage diver, vintage chronograph, vintage military watch, Swiss vintage watch)", market: "EBAY_US", isLot: false },
   { query: "(14k vintage watch, 18k vintage watch, solid gold vintage watch, estate watch, antique watch, watchmaker lot, vintage watch lot, junk drawer watch, estate watch lot)", market: "EBAY_US", isLot: true }
 ];
